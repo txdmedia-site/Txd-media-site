@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free YouTube Resources. TXD Media</title>
+  <meta name="description" content="Free resources from TXD Media to help you grow your YouTube channel and attract high-ticket clients." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      background: #080808;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Film grain */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Animated background */
+    #page-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .above-bg { position: relative; z-index: 1; }
+
+    /* Primary CTA button */
+    .btn-blue {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #00A4DB;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+      padding: 16px 40px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.15s cubic-bezier(0.16,1,0.3,1),
+                  box-shadow 0.15s cubic-bezier(0.16,1,0.3,1);
+    }
+    .btn-blue::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.10) 0%, transparent 55%);
+      border-radius: inherit;
+    }
+    .btn-blue:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 0 1px rgba(0,164,219,0.5), 0 8px 28px rgba(0,164,219,0.28);
+    }
+    .btn-blue:active { transform: translateY(0); }
+
+    /* Email input */
+    .email-input {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      color: #fff;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .email-input::placeholder { color: rgba(255,255,255,0.30); }
+    .email-input:focus { border-color: rgba(0,164,219,0.5); }
+
+    /* Card */
+    .card {
+      background: rgba(15,15,15,0.88);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 18px;
+      padding: 48px 44px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 48px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,164,219,0.06);
+      max-width: 500px;
+      width: 100%;
+    }
+
+    @media (max-width: 540px) {
+      .card { padding: 36px 24px; border-radius: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ BACKGROUND ════════════════════════════════════ -->
+  <div id="page-bg" aria-hidden="true">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%, rgba(0,164,219,0.14) 0%, transparent 65%);"></div>
+    <div style="
+      position:absolute;inset:0;
+      background-image:radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size:32px 32px;
+    "></div>
+  </div>
+
+
+  <!-- ═══ HEADER / NAV ══════════════════════════════════ -->
+  <header class="above-bg" style="padding:24px 24px 0;display:flex;justify-content:center;">
+    <a href="/" style="
+      font-size:1.125rem;font-weight:800;color:#fff;
+      text-decoration:none;letter-spacing:-0.02em;
+    ">
+      TXD<span style="color:#00A4DB;">.</span>Media
+    </a>
+  </header>
+
+
+  <!-- ═══ MAIN ══════════════════════════════════════════ -->
+  <main class="above-bg" style="flex:1;display:flex;align-items:center;justify-content:center;padding:40px 24px;">
+
+    <div class="card">
+
+      <!-- Eyebrow -->
+      <div style="
+        display:inline-flex;align-items:center;gap:8px;
+        font-size:0.7rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
+        color:#00A4DB;margin-bottom:20px;
+      ">
+        <span style="display:block;width:16px;height:2px;background:#00A4DB;border-radius:2px;"></span>
+        Free Resource
+      </div>
+
+      <h1 style="
+        font-size:clamp(1.6rem,4vw,2rem);
+        font-weight:900;
+        letter-spacing:-0.035em;
+        line-height:1.2;
+        color:#fff;
+        margin-bottom:12px;
+      ">
+        Easy YouTube For Business Guide
+      </h1>
+
+      <p style="font-size:0.9375rem;color:rgba(255,255,255,0.55);margin-bottom:28px;line-height:1.6;">
+        Free plug and play titles and hooks for any business, in any niche, at any time.
+      </p>
+
+      <!--
+        LEAD MAGNET PREVIEW IMAGE
+        Replace this div with:
+        <img src="/images/lead-magnet-preview.png" alt="[Resource name] preview"
+             style="width:100%;border-radius:10px;margin-bottom:28px;display:block;" />
+        Recommended size: 500×280px or 16:9 ratio
+      -->
+      <div style="
+        width:100%;
+        aspect-ratio:16/9;
+        border-radius:10px;
+        background:rgba(255,255,255,0.04);
+        border:1px dashed rgba(255,255,255,0.10);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        margin-bottom:28px;
+        color:rgba(255,255,255,0.20);
+        font-size:0.8rem;
+        text-align:center;
+        padding:16px;
+        line-height:1.5;
+      ">
+        Lead magnet preview image<br/>Replace with &lt;img src="/images/lead-magnet-preview.png"&gt;
+      </div>
+
+      <!--
+        MAILERLITE FORM
+        Replace the dummy form below with your actual MailerLite embed code.
+
+        To embed:
+        1. In MailerLite, go to Forms → Embedded Forms
+        2. Create or select your form
+        3. Copy the embed code and replace everything inside #mailerlite-form
+
+        The dummy form below is for visual preview only.
+      -->
+      <div id="mailerlite-form">
+        <!-- DUMMY FORM FOR PREVIEW — replace with MailerLite embed -->
+        <form onsubmit="return false;" style="display:flex;flex-direction:column;gap:12px;">
+          <input
+            type="email"
+            class="email-input"
+            placeholder="Enter your best email address"
+            autocomplete="email"
+          />
+          <button type="submit" class="btn-blue">
+            Send Me the Free Resource
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </form>
+        <!-- END DUMMY FORM -->
+      </div>
+
+      <!-- Privacy notice -->
+      <p style="font-size:0.78rem;color:rgba(255,255,255,0.28);margin-top:14px;text-align:center;">
+        We respect your inbox. Unsubscribe anytime.
+      </p>
+
+    </div>
+
+  </main>
+
+
+  <!-- ═══ FOOTER ════════════════════════════════════════ -->
+  <footer class="above-bg" style="padding:20px 24px;text-align:center;">
+    <p style="font-size:0.78rem;color:rgba(255,255,255,0.18);">
+      &copy; 2025 TXD Media. All rights reserved. &nbsp;·&nbsp;
+      <a href="/" style="color:rgba(255,255,255,0.30);text-decoration:none;" onmouseover="this.style.color='#00A4DB'" onmouseout="this.style.color='rgba(255,255,255,0.30)'">Back to main site</a>
+    </p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@800&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* Dark version */
+    .bg-dark {
+      background: #080808;
+      display: inline-flex;
+      align-items: center;
+      padding: 32px 48px;
+    }
+
+    /* Light version */
+    .bg-light {
+      background: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      padding: 32px 48px;
+    }
+
+    .logo {
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 48px;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      white-space: nowrap;
+      line-height: 1;
+    }
+    .bg-light .logo { color: #080808; }
+
+    .dot { color: #00A4DB; }
+
+    body {
+      background: #444;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding: 40px;
+      font-family: sans-serif;
+    }
+
+    label {
+      color: #ccc;
+      font-size: 12px;
+      margin-bottom: 6px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <label>VERSION OSCURA (para la web)</label>
+    <div class="bg-dark" id="logo-dark">
+      <span class="logo">TXD<span class="dot">.</span>Media</span>
+    </div>
+  </div>
+
+  <div>
+    <label>VERSION CLARA (para documentos, presentaciones)</label>
+    <div class="bg-light" id="logo-light">
+      <span class="logo">TXD<span class="dot">.</span>Media</span>
+    </div>
+  </div>
+
+  <p style="color:#aaa;font-size:12px;margin-top:8px;">
+    Para exportar: haz zoom al 300-400% con Ctrl++ → clic derecho sobre el logo → "Guardar imagen como" (Edge/Chrome).<br/>
+    O en DevTools: clic derecho sobre el elemento → "Capture node screenshot".
+  </p>
+</body>
+</html>

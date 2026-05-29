@@ -1,0 +1,934 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TXD Media. YouTube Client Acquisition for High-Ticket Businesses</title>
+  <meta name="description" content="We run your entire YouTube channel so you can focus on closing. 16M+ views generated. 189K+ subscribers earned for our clients." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ─── Reset ──────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      background: #080808;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ─── Film grain ─────────────────────────────────── */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ─── Animated background ────────────────────────── */
+    #page-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .above-bg { position: relative; z-index: 1; }
+
+    /* ─── Nav ─────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(8, 8, 8, 0.80);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-size: 1.125rem;
+      font-weight: 800;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: #00A4DB; }
+
+    /* ─── Buttons ─────────────────────────────────────── */
+    .btn-blue {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #00A4DB;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+      padding: 18px 48px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.15s cubic-bezier(0.16,1,0.3,1),
+                  box-shadow 0.15s cubic-bezier(0.16,1,0.3,1),
+                  opacity 0.15s;
+    }
+    .btn-blue::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.10) 0%, transparent 55%);
+      border-radius: inherit;
+    }
+    .btn-blue:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 0 0 1px rgba(0,164,219,0.5),
+        0 8px 32px rgba(0,164,219,0.30),
+        0 24px 64px rgba(0,0,0,0.5);
+    }
+    .btn-blue:active { transform: translateY(0); opacity: 0.88; }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: rgba(255,255,255,0.75);
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 9px 20px;
+      border-radius: 7px;
+      border: 1px solid rgba(255,255,255,0.15);
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .btn-ghost:hover {
+      border-color: rgba(0,164,219,0.5);
+      color: #00A4DB;
+      background: rgba(0,164,219,0.06);
+    }
+
+    /* ─── Section label ──────────────────────────────── */
+    .label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: #00A4DB;
+      margin-bottom: 18px;
+    }
+    .label::before {
+      content: '';
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: #00A4DB;
+      border-radius: 2px;
+    }
+    .label-no-line { gap: 0; }
+    .label-no-line::before { display: none; }
+    .label-muted { color: rgba(255,255,255,0.55); }
+    .label-muted::before { background: rgba(255,255,255,0.55); }
+
+    /* ─── VSL ────────────────────────────────────────── */
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0F0F0F;
+      border: 1px solid rgba(255,255,255,0.07);
+      box-shadow:
+        0 0 0 1px rgba(0,164,219,0.08),
+        0 4px 32px rgba(0,0,0,0.8),
+        0 32px 80px rgba(0,0,0,0.5);
+      aspect-ratio: 16 / 9;
+    }
+    .play-btn {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: #00A4DB;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 0 0 10px rgba(0,164,219,0.10);
+      transition: transform 0.2s cubic-bezier(0.16,1,0.3,1), box-shadow 0.2s;
+    }
+    .play-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 0 14px rgba(0,164,219,0.14), 0 0 40px rgba(0,164,219,0.28);
+    }
+
+    /* ─── Stat card ──────────────────────────────────── */
+    .stat-card {
+      flex: 1; min-width: 180px;
+      text-align: center;
+      padding: 32px 20px;
+      background: rgba(15,15,15,0.85);
+      border: 1px solid rgba(255,255,255,0.055);
+      border-radius: 12px;
+      box-shadow: 0 1px 0 rgba(255,255,255,0.03) inset, 0 4px 20px rgba(0,0,0,0.5);
+      backdrop-filter: blur(8px);
+      transition: border-color 0.25s;
+    }
+    .stat-card:hover { border-color: rgba(0,164,219,0.25); }
+
+    /* ─── Service cards ──────────────────────────────── */
+    .service-card {
+      background: rgba(15,15,15,0.85);
+      border: 1px solid rgba(255,255,255,0.055);
+      border-radius: 14px;
+      padding: 32px 28px;
+      backdrop-filter: blur(8px);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .service-card:hover { border-color: rgba(0,164,219,0.25); transform: translateY(-2px); }
+
+    /* ─── Step cards ─────────────────────────────────── */
+    .step-card {
+      flex: 1; min-width: 240px;
+      background: rgba(15,15,15,0.85);
+      border: 1px solid rgba(255,255,255,0.055);
+      border-radius: 12px;
+      padding: 32px 28px;
+      box-shadow: 0 1px 0 rgba(255,255,255,0.03) inset, 0 4px 20px rgba(0,0,0,0.5);
+      backdrop-filter: blur(8px);
+    }
+    .step-num {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid rgba(0,164,219,0.38);
+      color: #00A4DB;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.85rem; letter-spacing: 0.02em;
+      margin-bottom: 20px;
+    }
+
+    /* ─── Check / X list rows ────────────────────────── */
+    .list-row {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      font-size: 1rem; font-weight: 400; line-height: 1.5;
+    }
+    .list-row:last-child { border-bottom: none; }
+    .icon-circle {
+      width: 24px; height: 24px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    .icon-green { background: rgba(34,197,94,0.11); border: 1px solid rgba(34,197,94,0.28); }
+    .icon-blue  { background: rgba(0,164,219,0.11); border: 1px solid rgba(0,164,219,0.28); }
+    .icon-red   { background: rgba(220,38,38,0.11); border: 1px solid rgba(220,38,38,0.28); }
+
+    /* ─── Case study cards ───────────────────────────── */
+    .case-card {
+      background: rgba(15,15,15,0.85);
+      border: 1px solid rgba(255,255,255,0.055);
+      border-radius: 14px;
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+    }
+    .case-card-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* ─── Screenshot cells ───────────────────────────── */
+    .screenshot {
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.65);
+      background: #0F0F0F;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .screenshot img { width: 100%; height: auto; display: block; }
+
+    /* ─── Results two-column grid ────────────────────── */
+    .results-outer {
+      column-count: 2;
+      column-gap: 12px;
+    }
+    .results-outer .screenshot {
+      break-inside: avoid;
+      margin-bottom: 8px;
+    }
+    @media (max-width: 768px) { .results-outer { column-count: 1; } }
+
+    /* ─── Divider ─────────────────────────────────────── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.055), transparent);
+    }
+
+    /* ─── Fade-up ─────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fu  { animation: fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) both; }
+    .d1  { animation-delay: 0.05s; }
+    .d2  { animation-delay: 0.15s; }
+    .d3  { animation-delay: 0.25s; }
+    .d4  { animation-delay: 0.35s; }
+    .d5  { animation-delay: 0.48s; }
+
+    .center { text-align: center; }
+    strong { font-weight: 700; }
+
+    /* ─── Responsive ─────────────────────────────────── */
+    @media (max-width: 768px) {
+      .results-outer { column-count: 1; }
+      .nav-links-desktop { display: none; }
+    }
+    @media (max-width: 640px) {
+      .hero-cta-row { flex-direction: column; align-items: center; }
+      .btn-blue { padding: 16px 36px; font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ ANIMATED BACKGROUND ══════════════════════════ -->
+  <div id="page-bg" aria-hidden="true">
+    <svg style="position:absolute;width:0;height:0;overflow:hidden;">
+      <defs>
+        <filter id="ethereal-filter" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+          <feTurbulence result="undulation" numOctaves="2" baseFrequency="0.0005,0.002" seed="0" type="turbulence"/>
+          <feColorMatrix id="ethereal-hue" in="undulation" type="hueRotate" values="180"/>
+          <feColorMatrix in="dist" result="circulation" type="matrix" values="4 0 0 0 1  4 0 0 0 1  4 0 0 0 1  1 0 0 0 0"/>
+          <feDisplacementMap in="SourceGraphic" in2="circulation" scale="100" result="dist"/>
+          <feDisplacementMap in="dist" in2="undulation" scale="100" result="output"/>
+        </filter>
+      </defs>
+    </svg>
+    <div style="position:absolute;inset:-100px;filter:url(#ethereal-filter) blur(6px);">
+      <div style="
+        width:100%;height:100%;
+        background:radial-gradient(ellipse at 25% 20%, rgba(0,164,219,0.22) 0%, transparent 60%),
+                   radial-gradient(ellipse at 75% 80%, rgba(0,80,160,0.14) 0%, transparent 55%);
+      "></div>
+    </div>
+    <!-- Subtle dot-grid overlay -->
+    <div style="
+      position:absolute;inset:0;
+      background-image:radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events:none;
+      opacity:0.5;
+    "></div>
+  </div>
+
+
+  <!-- ═══ NAV ══════════════════════════════════════════ -->
+  <nav>
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">TXD<span>.</span>Media</a>
+      <div class="nav-links-desktop" style="display:flex;gap:12px;align-items:center;">
+        <a href="/free" class="btn-ghost">Free Resources</a>
+        <a href="#apply" class="btn-blue" style="padding:9px 22px;font-size:0.875rem;">Book a Call</a>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ═══ HERO ══════════════════════════════════════════ -->
+  <section class="above-bg" style="padding:112px 24px 80px;text-align:center;">
+    <div style="max-width:860px;margin:0 auto;">
+
+      <!-- Eyebrow label -->
+      <div class="label label-no-line fu d1" style="justify-content:center;">The Complete YouTube Growth System</div>
+
+      <h1 class="fu d2" style="
+        font-size:clamp(2.5rem,5.8vw,4rem);
+        font-weight:900;
+        line-height:1.08;
+        letter-spacing:-0.04em;
+        margin-bottom:16px;
+        color:#fff;
+      ">
+        Get high-ticket clients<br/>from YouTube in 30 days
+      </h1>
+
+      <p class="fu d3" style="
+        font-size:clamp(1.4rem,3vw,2rem);
+        font-weight:800;
+        color:#00A4DB;
+        letter-spacing:-0.025em;
+        margin-bottom:28px;
+        line-height:1.15;
+      ">
+        Take over your industry in 30 days
+      </p>
+
+      <p class="fu d3" style="
+        font-size:clamp(1rem,2.2vw,1.15rem);
+        font-weight:400;
+        color:rgba(255,255,255,0.68);
+        max-width:600px;
+        margin:0 auto 36px;
+        line-height:1.75;
+      ">
+        We'll run your YouTube channel end to end, actually <strong style="color:#fff;">Done-For-You</strong>. Ideas, Scripts, Edition, Thumbnails and Channel Managing. You record for <strong style="color:#fff;">two hours a month</strong>. Make YouTube your main client acquisition channel now.
+      </p>
+
+      <!-- CTA buttons -->
+      <div class="hero-cta-row fu d4" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-bottom:16px;">
+        <a href="#apply" class="btn-blue" style="font-size:1.1rem;padding:19px 52px;">
+          Book a Free Strategy Call
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <p class="fu d4" style="font-size:0.8rem;color:rgba(255,255,255,0.30);margin-bottom:60px;">
+        Only accepting clients doing $15k+/mo. Limited spots available.
+      </p>
+
+      <!-- VSL placeholder -->
+      <p class="fu d5 center" style="
+        font-size:0.78rem;
+        letter-spacing:0.10em;
+        text-transform:uppercase;
+        color:rgba(255,255,255,0.35);
+        font-weight:600;
+        margin-bottom:18px;
+      ">Watch this before you apply</p>
+
+      <!--
+        VSL PLACEHOLDER
+        Replace the inner div with your actual video embed, e.g.:
+        <iframe src="https://player.vimeo.com/video/YOUR_ID?autoplay=0&title=0&byline=0&portrait=0"
+          style="position:absolute;inset:0;width:100%;height:100%;"
+          frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      -->
+      <div class="video-wrap fu d5">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(12,12,12,0.9);">
+          <div class="play-btn">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <p style="font-size:0.84rem;color:rgba(255,255,255,0.32);font-weight:400;">VSL coming soon. Embed your Vimeo or YouTube video here</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- CTA after VSL -->
+  <div class="above-bg" style="padding:0 24px 72px;text-align:center;">
+    <a href="#apply" class="btn-blue">
+      Book a Free Strategy Call
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+
+
+  <!-- ═══ RALEEY CASE STUDY ═════════════════════════════ -->
+  <section class="above-bg" style="padding:0 24px 88px;">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div class="divider" style="margin-bottom:64px;"></div>
+
+      <div class="center" style="margin-bottom:52px;">
+        <div class="label" style="justify-content:center;">Real Client. Real Results</div>
+        <h2 style="font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;letter-spacing:-0.035em;line-height:1.2;margin-bottom:14px;">
+          From 3 Videos to a Real Channel. In 3 Weeks.
+        </h2>
+        <p style="font-size:1rem;color:rgba(255,255,255,0.60);max-width:500px;margin:0 auto;line-height:1.65;">
+          Raleey came to us with a new channel for his coaching offer. Here's exactly what happened after we took over.
+        </p>
+      </div>
+
+      <!-- Before / After — each column: sub count (top) + channel stats (bottom) -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px;">
+
+        <!-- LEFT: BEFORE -->
+        <div class="case-card">
+          <div class="case-card-header" style="color:rgba(255,255,255,0.45);">Before. Day 0</div>
+          <img src="/Screenshotsfor%20page/Captura%20antes%20de%20trabajar%20final.png"
+               alt="Raleey. 201 subscribers before"
+               style="width:100%;display:block;border-bottom:1px solid rgba(255,255,255,0.06);" />
+          <img src="/Screenshotsfor%20page/before%20stats%20channel.png"
+               alt="Raleey channel stats before"
+               style="width:100%;display:block;" />
+        </div>
+
+        <!-- RIGHT: AFTER -->
+        <div class="case-card" style="border-color:rgba(0,164,219,0.25);">
+          <div class="case-card-header" style="color:#00A4DB;">After. 3 Weeks Later</div>
+          <img src="/Screenshotsfor%20page/Railey%20new%20sub%20count.png"
+               alt="Raleey. new subscriber count"
+               style="width:100%;display:block;border-bottom:1px solid rgba(0,164,219,0.12);" />
+          <img src="/Screenshotsfor%20page/After%20channel%20stats.png"
+               alt="Raleey channel stats after"
+               style="width:100%;display:block;" />
+        </div>
+
+      </div>
+
+      <!-- CTA -->
+      <div class="center">
+        <a href="#apply" class="btn-blue">
+          Get Results Like This
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="divider" style="margin-top:64px;"></div>
+    </div>
+  </section>
+
+
+  <!-- ═══ EVERYTHING WE DO ══════════════════════════════ -->
+  <section class="above-bg" style="padding:16px 24px 88px;">
+    <div style="max-width:1200px;margin:0 auto;">
+
+      <div class="center" style="margin-bottom:56px;">
+        <div class="label label-no-line" style="justify-content:center;">Full Service YouTube Management</div>
+        <h2 style="font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;letter-spacing:-0.035em;line-height:1.2;margin-bottom:16px;">
+          Everything We Do For You
+        </h2>
+        <p style="font-size:1rem;color:rgba(255,255,255,0.65);max-width:520px;margin:0 auto;line-height:1.7;">
+          You record two hours a month. We handle the rest from strategy to upload.
+        </p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+
+        <div class="service-card">
+          <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.10em;text-transform:uppercase;color:#00A4DB;margin-bottom:14px;">01 · Video Ideation</div>
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:10px;line-height:1.3;">We Research What Your Leads Are Searching</h3>
+          <p style="font-size:0.88rem;color:rgba(255,255,255,0.65);line-height:1.7;">We analyse your offer and build a full content plan around topics your ideal buyers are already searching for. We don't chase views. We chase qualified eyeballs.</p>
+        </div>
+
+        <div class="service-card">
+          <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.10em;text-transform:uppercase;color:#00A4DB;margin-bottom:14px;">02 · Scriptwriting</div>
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:10px;line-height:1.3;">Your Only Job: Show Up and Hit Record</h3>
+          <p style="font-size:0.88rem;color:rgba(255,255,255,0.65);line-height:1.7;">We script and outline every video, but still capture your voice. You record, we take it from there. Two hours a month total. Completely planned around your busy schedule.</p>
+        </div>
+
+        <div class="service-card">
+          <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.10em;text-transform:uppercase;color:#00A4DB;margin-bottom:14px;">03 · Video Editing</div>
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:10px;line-height:1.3;">Edited for Retention, Clarity, and Your Brand</h3>
+          <p style="font-size:0.88rem;color:rgba(255,255,255,0.65);line-height:1.7;">Professional edits tuned to hold viewers. Captions, b-roll, graphics, pacing. No over-editing. Content a serious buyer will watch start to finish.</p>
+        </div>
+
+        <div class="service-card">
+          <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.10em;text-transform:uppercase;color:#00A4DB;margin-bottom:14px;">04 · Thumbnail Design</div>
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:10px;line-height:1.3;">Thumbnails That Actually Get Clicked</h3>
+          <p style="font-size:0.88rem;color:rgba(255,255,255,0.65);line-height:1.7;">Designed for competitive high-value niches. Click-worthy, on-brand, and built to outperform anything the algorithm shows alongside you.</p>
+        </div>
+
+        <div class="service-card">
+          <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.10em;text-transform:uppercase;color:#00A4DB;margin-bottom:14px;">05 · Video Packaging</div>
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:10px;line-height:1.3;">Every Detail Handled Properly</h3>
+          <p style="font-size:0.88rem;color:rgba(255,255,255,0.65);line-height:1.7;">Titles, descriptions, timestamps, tags, pinned comments. All done right so your video is positioned to get discovered and convert.</p>
+        </div>
+
+        <div class="service-card">
+          <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.10em;text-transform:uppercase;color:#00A4DB;margin-bottom:14px;">06 · YouTube SEO</div>
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:10px;line-height:1.3;">Rank on the World's 2nd Biggest Search Engine</h3>
+          <p style="font-size:0.88rem;color:rgba(255,255,255,0.65);line-height:1.7;">We optimise every upload to rank for the right keywords and surface to your ideal buyers.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══ WHO IT'S FOR / NOT FOR ════════════════════════ -->
+  <section class="above-bg" style="padding:16px 24px 88px;">
+    <div style="max-width:1200px;margin:0 auto;">
+
+      <div class="center" style="margin-bottom:48px;">
+        <div class="label" style="justify-content:center;">Let us help you</div>
+        <h2 style="font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;letter-spacing:-0.035em;line-height:1.2;">Is This Right For You?</h2>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:20px;">
+
+        <!-- FOR YOU -->
+        <div style="flex:1;min-width:290px;background:rgba(15,15,15,0.85);border:1px solid rgba(255,255,255,0.055);border-radius:16px;padding:36px 32px;box-shadow:0 4px 24px rgba(0,0,0,0.5);backdrop-filter:blur(8px);">
+          <div class="label" style="color:rgb(34,197,94);">
+            <span style="display:block;width:18px;height:2px;background:rgb(34,197,94);border-radius:2px;"></span>
+            This is for you if
+          </div>
+          <div class="list-row">
+            <div class="icon-circle icon-green"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="rgb(34,197,94)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <span>You run an online business making <strong>$15,000+/mo in MRR</strong></span>
+          </div>
+          <div class="list-row">
+            <div class="icon-circle icon-green"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="rgb(34,197,94)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <span>You sell coaching, consulting, courses, online services, programs or masterminds</span>
+          </div>
+          <div class="list-row">
+            <div class="icon-circle icon-green"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="rgb(34,197,94)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <span>You want to position yourself as the <strong>#1 expert in your niche</strong> and command higher prices</span>
+          </div>
+          <div class="list-row">
+            <div class="icon-circle icon-green"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="rgb(34,197,94)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <span>You want warm, pre-sold leads who arrive on calls already trusting you</span>
+          </div>
+          <div class="list-row">
+            <div class="icon-circle icon-green"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="rgb(34,197,94)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <span>You're ready to invest in a compounding organic asset, not just short-term ads</span>
+          </div>
+        </div>
+
+        <!-- NOT FOR YOU -->
+        <div style="flex:1;min-width:290px;background:rgba(15,15,15,0.85);border:1px solid rgba(255,255,255,0.055);border-radius:16px;padding:36px 32px;box-shadow:0 4px 24px rgba(0,0,0,0.5);backdrop-filter:blur(8px);">
+          <div class="label">This is NOT for you if</div>
+          <div class="list-row">
+            <div class="icon-circle icon-red"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+            <span>Your business makes less than $15k each month. YouTube compounds over time and requires commitment.</span>
+          </div>
+          <div class="list-row">
+            <div class="icon-circle icon-red"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+            <span>You want overnight results without building real authority and audience trust</span>
+          </div>
+          <div class="list-row">
+            <div class="icon-circle icon-red"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+            <span>You sell low-ticket services. This system is engineered for high-ticket client acquisition only.</span>
+          </div>
+          <div class="list-row">
+            <div class="icon-circle icon-red"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+            <span>You're looking for a quick-fix marketing tactic rather than a sustainable lead machine</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══ GREAT VIEWS, GREAT RETENTION ═════════════════ -->
+  <section class="above-bg" style="padding:0 24px 88px;">
+    <div style="max-width:1200px;margin:0 auto;">
+
+      <div class="center" style="margin-bottom:52px;">
+        <div class="label" style="justify-content:center;">Proof of Performance</div>
+        <h2 style="font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;letter-spacing:-0.04em;line-height:1.1;margin-bottom:14px;">
+          Great Views. <span style="color:#00A4DB;">Great Retention.</span>
+        </h2>
+        <p style="font-size:1rem;color:rgba(255,255,255,0.58);max-width:480px;margin:0 auto;line-height:1.65;">
+          View counts tell you reach. Retention tells you quality. We deliver both, consistently, across every client channel we manage.
+        </p>
+      </div>
+
+      <div class="results-outer">
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20215905.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20215952.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20220011.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20220108.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20220120.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20220132.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20220151.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20220207.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20220224.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20220232.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20220246.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20220305.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20220326.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20220335.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20220356.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20220409.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20220427.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20220435.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20220520.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20220528.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20220653.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20220700.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20220718.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20220725.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20220740.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20220748.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20220806.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20220847.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20220853.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20221019.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20221036.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20221131.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20221249.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20221257.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20221338.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20221347.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20221403.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20221411.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20221432.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20221440.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20221707.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20221714.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20221821.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20221842.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20221859.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20221914.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20221922.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20222059.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20222106.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20222145.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20222152.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20222209.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20222216.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20222247.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20222253.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20222311.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20222318.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20222332.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20222340.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20222354.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20222404.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20222424.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20222500.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20222508.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20222522.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20222530.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20222550.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20222613.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20222633.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20222722.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20222802.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20222809.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20222828.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20222836.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20222850.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20222908.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20222924.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20222943.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20223001.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20223018.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20223025.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20223043.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20223105.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20223125.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20223133.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20223146.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20223154.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20223224.png" alt="YouTube results" loading="lazy" /></div>
+        <div class="screenshot"><img src="/Screenshotsfor%20page/Captura%20de%20pantalla%202026-05-27%20223231.png" alt="YouTube results" loading="lazy" /></div>
+      </div>
+
+      <div class="divider" style="margin-top:56px;"></div>
+    </div>
+  </section>
+
+
+  <!-- ═══ HOW IT WORKS ══════════════════════════════════ -->
+  <section class="above-bg" style="padding:16px 24px 88px;">
+    <div style="max-width:1200px;margin:0 auto;">
+
+      <div class="center" style="margin-bottom:52px;">
+        <div class="label" style="justify-content:center;">What Happens Next</div>
+        <h2 style="font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;letter-spacing:-0.035em;line-height:1.2;">3 Steps to Get Started</h2>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:14px;">
+
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:10px;">Book a Strategy Call</h3>
+          <p style="font-size:0.92rem;color:rgba(255,255,255,0.65);line-height:1.65;">
+            Pick a time below. We audit your business and build a full content roadmap, free, regardless of what you decide next.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:10px;">We Build Your Content Plan</h3>
+          <p style="font-size:0.92rem;color:rgba(255,255,255,0.65);line-height:1.65;">
+            Topic research, script drafts, thumbnail concepts. Everything mapped out before you record a single second of footage.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:10px;">You Record. We Handle Everything Else.</h3>
+          <p style="font-size:0.92rem;color:rgba(255,255,255,0.65);line-height:1.65;">
+            Scripts, editing, thumbnails, uploads, SEO. All handled by us. You focus on your business and watch qualified calls come in.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CTA before booking -->
+  <div class="above-bg" style="padding:0 24px 72px;text-align:center;">
+    <a href="#apply" class="btn-blue">
+      Book a Free Strategy Call
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+
+
+  <!-- ═══ BOOK YOUR CALL ════════════════════════════════ -->
+  <section id="apply" class="above-bg" style="padding:80px 24px 72px;text-align:center;position:relative;overflow:hidden;">
+
+    <div style="
+      position:absolute;top:0;left:50%;transform:translateX(-50%);
+      width:800px;height:500px;
+      background:radial-gradient(ellipse at 50% 0%,rgba(0,164,219,0.09) 0%,transparent 70%);
+      pointer-events:none;
+    "></div>
+
+    <div style="position:relative;max-width:820px;margin:0 auto;">
+
+      <div class="label" style="justify-content:center;">Limited Spots Available</div>
+
+      <h2 style="
+        font-size:clamp(2rem,5.5vw,3.4rem);
+        font-weight:900;letter-spacing:-0.04em;line-height:1.1;
+        margin-bottom:16px;
+      ">
+        Ready to Scale with<br/><span style="color:#00A4DB;">YouTube?</span>
+      </h2>
+
+      <p style="
+        font-size:1.05rem;font-weight:400;
+        color:rgba(255,255,255,0.60);
+        margin-bottom:48px;line-height:1.75;
+      ">
+        Pick a time below. Worst case, you walk away with a free content strategy
+        and a full roadmap for your channel, on us.
+      </p>
+
+      <div style="border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.07);box-shadow:0 0 0 1px rgba(0,164,219,0.08),0 8px 48px rgba(0,0,0,0.7);">
+        <div class="calendly-inline-widget"
+             data-url="https://calendly.com/txdmedia/youtube-strategy-call?hide_gdpr_banner=1&background_color=0f0f0f&text_color=ffffff&primary_color=00A4DB"
+             style="min-width:320px;height:700px;">
+        </div>
+        <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+      </div>
+
+      <!-- Fallback if Calendly fails to load -->
+      <div id="calendly-fallback" style="
+        display:none;
+        margin-top:24px;padding:32px;
+        border-radius:12px;
+        background:rgba(15,15,15,0.85);
+        border:1px solid rgba(255,255,255,0.07);
+        text-align:center;
+      ">
+        <p style="font-size:1rem;font-weight:600;color:rgba(255,255,255,0.85);margin-bottom:10px;">Oops, something went wrong.</p>
+        <p style="font-size:0.92rem;color:rgba(255,255,255,0.50);line-height:1.6;">
+          Contact us on Twitter:
+          <a href="https://twitter.com/antonioarenasyt" target="_blank" rel="noopener"
+             style="color:#00A4DB;font-weight:700;text-decoration:none;">@antonioarenasyt</a>
+        </p>
+      </div>
+      <script>
+        setTimeout(function () {
+          var iframe = document.querySelector('.calendly-inline-widget iframe');
+          if (!iframe) {
+            var el = document.getElementById('calendly-fallback');
+            if (el) el.style.display = 'block';
+          }
+        }, 7000);
+      </script>
+
+      <p style="margin-top:20px;font-size:0.78rem;color:rgba(255,255,255,0.25);">
+        We only accept clients making $15,000+/mo. Limited spots, we work with a small number of clients at a time.
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- ═══ FOOTER ════════════════════════════════════════ -->
+  <footer class="above-bg" style="
+    padding:28px 24px;
+    border-top:1px solid rgba(255,255,255,0.04);
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    max-width:1200px;
+    margin:0 auto;
+  ">
+    <a href="/" style="font-size:1.05rem;font-weight:800;color:#fff;text-decoration:none;letter-spacing:-0.02em;">
+      TXD<span style="color:#00A4DB;">.</span>Media
+    </a>
+    <nav style="display:flex;gap:24px;">
+      <a href="/free" style="font-size:0.85rem;color:rgba(255,255,255,0.40);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#00A4DB'" onmouseout="this.style.color='rgba(255,255,255,0.40)'">Free Resources</a>
+      <a href="#apply" style="font-size:0.85rem;color:rgba(255,255,255,0.40);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#00A4DB'" onmouseout="this.style.color='rgba(255,255,255,0.40)'">Book a Call</a>
+    </nav>
+    <p style="font-size:0.78rem;color:rgba(255,255,255,0.20);">
+      &copy; 2025 TXD Media. All rights reserved.
+    </p>
+  </footer>
+
+
+  <!-- ═══ SCRIPTS ═══════════════════════════════════════ -->
+  <script>
+    /* Animated hue rotation on the ethereal background */
+    (function () {
+      var hueEl = document.getElementById('ethereal-hue');
+      if (!hueEl) return;
+      var h = 0;
+      var inc = 360 / (5.84 * 60);
+      function loop() {
+        h = (h + inc) % 360;
+        hueEl.setAttribute('values', String(h.toFixed(2)));
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    })();
+
+    /* Intersection observer — trigger fade-up animations only when in view */
+    (function () {
+      var fuEls = document.querySelectorAll('.fu');
+      if (!('IntersectionObserver' in window)) return;
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.style.animationPlayState = 'running';
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+      fuEls.forEach(function (el) {
+        /* Pause by default; let the observer resume each when visible */
+        var delay = getComputedStyle(el).animationDelay;
+        if (!delay || delay === '0s') el.style.animationPlayState = 'paused';
+        observer.observe(el);
+      });
+    })();
+  </script>
+
+</body>
+</html>
